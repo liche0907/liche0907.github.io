@@ -231,6 +231,34 @@
   }
 
   /* Link to the film scene, and the case slide under it */
+  /* Game screenshots: equal height side by side */
+  .shots {
+    display: flex;
+    gap: 0.6em;
+    align-items: flex-start;
+  }
+
+  .shots a {
+    min-width: 0;
+    border: 1px solid var(--tp-line);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .shots .phone {
+    flex: 780 1 0;
+  }
+
+  .shots .dash {
+    flex: 2234 1 0;
+  }
+
+  .shots img {
+    display: block;
+    width: 100%;
+  }
+
   .scene {
     margin-bottom: 0.6em;
   }
