@@ -326,11 +326,14 @@ html[data-theme="dark"] #main,html[data-theme="dark"] .tp{color-scheme:light}
 /* students band on white, as in the mockup; the word cloud keeps a grey backdrop */
 .tp #students{background:#fff!important;box-shadow:0 0 0 100vmax #fff!important}
 .tp #students .cloud{background:var(--sp-surf)!important}
-/* real stats under the statement (Joe dropped the classroom photo) */
 .hero{display:block!important}
-.hero-text{min-width:0}
-.hero .stats{display:flex;flex-wrap:wrap;gap:16px clamp(24px,4vw,56px);margin:26px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
-.hero .stats dt{font:800 clamp(28px,3.4vw,42px)/1 Archivo,sans-serif;color:#5ab9c1;letter-spacing:-.02em;margin:0}
-.hero .stats dt small{font-size:.5em;font-weight:700;color:#5ab9c1}
-.hero .stats dd{margin:6px 0 0;font-size:14px;color:#c6c9ce;max-width:20ch}
-@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}
+/* teaching samples: each video sits in an ink navy panel (a screen), text light on navy */
+.tp .clip{background:#102033!important;color:#dbe6ea}
+.tp .clip .about p{color:#e6eef1!important}
+.tp .clip .about p.aside{color:#9fb3bf!important}
+.tp .clip video{box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+/* teaching samples: larger type, as in the mockup */
+.tp #clip .note{font-size:17px!important;color:var(--sp-mut)!important;margin:0 0 8px}
+#main .tp .sample-h{font-size:clamp(20px,2vw,24px)!important;color:var(--sp-ink);margin:1.6em 0 .7em}
+.tp .clip .about p{font-size:18px!important;line-height:1.55}
+.tp .clip .about p.aside{font-size:15px!important}
