@@ -326,3 +326,14 @@ html[data-theme="dark"] #main,html[data-theme="dark"] .tp{color-scheme:light}
 /* students band on white, as in the mockup; the word cloud keeps a grey backdrop */
 .tp #students{background:#fff!important;box-shadow:0 0 0 100vmax #fff!important}
 .tp #students .cloud{background:var(--sp-surf)!important}
+/* hero right side: classroom still in the mockup's arched frame; real stats under the statement */
+.hero{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero-text{min-width:0}
+.hero .pic{margin:0;justify-self:end;width:100%;max-width:340px;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:#1d3047;box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:2% 50%;display:block;margin:0}
+.hero .stats{display:flex;flex-wrap:wrap;gap:16px clamp(24px,4vw,56px);margin:26px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+.hero .stats dt{font:800 clamp(28px,3.4vw,42px)/1 Archivo,sans-serif;color:#5ab9c1;letter-spacing:-.02em;margin:0}
+.hero .stats dt small{font-size:.5em;font-weight:700;color:#5ab9c1}
+.hero .stats dd{margin:6px 0 0;font-size:14px;color:#c6c9ce;max-width:20ch}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .pic{justify-self:start;max-width:260px}}
+.hero .pic img{transform:scale(1.75);transform-origin:20% 46%}
