@@ -246,3 +246,27 @@ html[data-theme="dark"] .tp .clipthumb{background:#0b1620}
 .tp .principle.solo .aside{color:var(--sp-mut)!important}
 .tp .principle.solo{color:var(--sp-ink)!important}
 @media (max-width:820px){.tp .principle,.tp #principles .principle:nth-of-type(2),.tp .clip{grid-template-columns:minmax(0,1fr)!important}.tp #principles .principle figure.media{order:0!important}}
+
+/* v7.1: the mockup's Ink navy & teal bands. Ink navy hero on top, then sections alternate
+   white / soft grey / pale teal down the page; pictures sit on a tinted backdrop, never white. */
+:root{--sp-bg:#ffffff;--sp-surf:#f2f6f7;--sp-band:#e3f2f3;--sp-card2:#e3f2f3;--sp-pic:#dcecee;--sp-hero:#102033;--sp-heroInk:#ffffff;--sp-heroMut:#c9d7dd}
+html[data-theme="dark"]{--sp-bg:#0b1418;--sp-surf:#12202a;--sp-band:#102033;--sp-card2:#152a38;--sp-pic:#1a3344;--sp-hero:#102033}
+.hero .mark{color:var(--sp-acc2)!important}
+.hero .rn{color:#fff}
+/* band 2: principles on white (page background) */
+/* band 3: teaching samples on soft grey */
+.tp #clip{background:var(--sp-surf);box-shadow:0 0 0 100vmax var(--sp-surf);clip-path:inset(0 -100vmax);padding:48px 0 52px!important;margin-top:2em}
+/* band 4: student comments on pale teal (night: ink navy) */
+.tp #students{margin:0!important}
+/* band 5: courses back on white */
+.tp #record{padding-top:48px!important}
+.tp .record{background:var(--sp-surf)}
+/* tinted backdrops for every picture */
+.tp .principle figure.media{background:var(--sp-pic)!important}
+.tp .demo{background:transparent!important;border:0!important;padding:0!important}
+.tp .demo .frame,.tp .slideimg,.tp .shots img{background:var(--sp-pic)!important;border-color:transparent!important}
+.tp .scard{background:rgba(255,255,255,.55)!important}
+html[data-theme="dark"] .tp .scard{background:rgba(255,255,255,.05)!important}
+.tp .clip{background:var(--sp-pic)!important;border:0!important}
+.tp #students .cloud{background:var(--sp-pic)!important}
+html[data-theme="dark"] .tp #students .cloud{background:#0b1620!important}
