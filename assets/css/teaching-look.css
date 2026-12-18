@@ -338,7 +338,7 @@ html[data-theme="dark"] #main,html[data-theme="dark"] .tp{color-scheme:light}
 .tp .clip .about p{font-size:18px!important;line-height:1.55}
 .tp .clip .about p.aside{font-size:15px!important}
 /* live word cloud (assets/js/teaching-cloud.js): words float slowly, lift on hover */
-.tp .wcloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1em .5em;padding:18px 10px 8px;font-family:Archivo,"Arial Narrow",sans-serif;line-height:1.05;font-size:clamp(11px,1.15vw,16px)}
+.tp .wcloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1em .5em;padding:22px 28px 10px;font-family:Archivo,"Arial Narrow",sans-serif;line-height:1.05;font-size:clamp(11px,1.15vw,16px)}
 .tp .wcloud .w{display:inline-block;font-size:var(--fs);font-weight:800;letter-spacing:-.02em;color:#102033;cursor:default;
   animation:wfloat var(--d) ease-in-out var(--dl) infinite alternate;transition:color .2s ease,transform .2s ease}
 .tp .wcloud .w.t{color:#1f7f88}
@@ -347,3 +347,6 @@ html[data-theme="dark"] #main,html[data-theme="dark"] .tp{color-scheme:light}
 @media (prefers-reduced-motion:reduce){.tp .wcloud .w{animation:none}}
 .tp .cloud img[hidden]{display:none!important}
 .tp .wcloud .w.sm{font-weight:600;opacity:.85}
+
+/* word cloud: each line stretched to the full width */
+.tp .wcloud .wrow{flex:0 0 100%;min-width:0;max-width:100%;display:flex;justify-content:space-between;align-items:center;gap:0 .45em;white-space:nowrap;line-height:1.08}
