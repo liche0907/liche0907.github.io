@@ -432,3 +432,41 @@ html[data-theme="dark"] .tp {
     transition: none;
   }
 }
+
+/* Site-wide header and footer in ink navy & teal (Dec 2026), matching the Teaching page */
+.masthead,
+.masthead *,
+.greedy-nav,
+.greedy-nav .hidden-links {
+  background-color: transparent;
+}
+.masthead,
+.greedy-nav,
+.greedy-nav .hidden-links {
+  background: #102033 !important;
+  border-bottom: 0 !important;
+}
+.masthead a,
+.masthead button,
+.masthead i {
+  color: #c9d7dd !important;
+}
+.masthead .persist a,
+.masthead__menu-item.selected a,
+.masthead a:hover {
+  color: #fff !important;
+}
+.masthead__menu-item.selected a {
+  box-shadow: inset 0 -3px 0 #5ab9c1;
+}
+.greedy-nav a:before {
+  background: #5ab9c1 !important;
+}
+.page__footer {
+  background: #102033 !important;
+  color: #c9d7dd !important;
+}
+.page__footer a,
+.page__footer * {
+  color: #c9d7dd !important;
+}
