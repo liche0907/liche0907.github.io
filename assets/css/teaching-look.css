@@ -165,3 +165,14 @@ body{background:#fff}
 .tp .clipthumb:hover img{transform:scale(1.36)}
 .tp .clipthumb .play{left:80%;top:38%}
 .tp .clipthumb:after{background:linear-gradient(180deg,rgba(16,32,51,0) 30%,rgba(16,32,51,.92) 100%)}
+/* compact thumbnail */
+.tp .clipthumb{float:left;width:200px;margin:0 14px 12px 0;border-radius:8px}
+.tp .clipthumb .play{width:40px;height:40px;margin:-20px 0 0 -20px;left:78%;top:40%}
+.tp .clipthumb .play:after{left:16px;top:12px;border-left-width:12px;border-top-width:8px;border-bottom-width:8px}
+.tp .clipthumb .cap{left:10px;right:10px;bottom:7px}
+.tp .clipthumb .cap b{font-size:.8em}
+.tp .clipthumb .cap span{display:none}
+.tp .aside.credit{padding-top:6px;font-size:.85em!important;line-height:1.45}
+.tp .aside.credit:before{content:"Watch the scene first: who is buying, and who has the bargaining power? ";display:block;color:#102033;font-weight:500;margin-bottom:4px}
+.tp .aside.credit+*{clear:both}
+.tp .clipthumb .cap{display:none}.tp .clipthumb .play{left:50%;top:50%}
