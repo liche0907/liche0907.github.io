@@ -313,3 +313,16 @@ html[data-theme="dark"] #main,html[data-theme="dark"] .tp{color-scheme:light}
 .tp #record li::marker{color:#5ab9c1}
 .tp #record a{color:#5ab9c1}
 .page__footer{margin-top:0!important;border-top:1px solid #1d3047}
+/* the theme pins the footer to the window on desktop, where it covers the page while scrolling; keep it at the end here */
+.page__footer{position:relative!important;bottom:auto!important}
+.tp #record{clip-path:inset(0 -100vmax -300px)}
+/* quote band under the hero, as in the mockup: pale teal, one real student comment */
+.pull{margin:0 0 8px;background:var(--sp-band);box-shadow:0 0 0 100vmax var(--sp-band);clip-path:inset(0 -100vmax);padding:clamp(32px,4.5vw,56px) 0}
+.pull blockquote{margin:0;padding:0;border:0;font:700 clamp(22px,2.8vw,34px)/1.2 Archivo,"Arial Narrow",sans-serif;color:var(--sp-ink);letter-spacing:-.01em;max-width:900px;font-style:normal}
+.pull blockquote:before,.pull blockquote:after{content:none}
+.pull figcaption{margin-top:14px;font:15px/1.4 "Source Sans 3",sans-serif;color:var(--sp-mut)}
+.hero{margin-bottom:0!important}
+.pull{display:block!important}
+/* students band on white, as in the mockup; the word cloud keeps a grey backdrop */
+.tp #students{background:#fff!important;box-shadow:0 0 0 100vmax #fff!important}
+.tp #students .cloud{background:var(--sp-surf)!important}
