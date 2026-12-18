@@ -138,3 +138,8 @@ body{background:#fff}
 .pin:hover .full,.pin.open .full,.pn:focus-visible+.full{opacity:1;visibility:visible}
 @media (hover:none){.pin:hover .full{opacity:0;visibility:hidden}.pin.open .full{opacity:1;visibility:visible}}
 @media (prefers-reduced-motion:reduce){.pn,.full{transition:none}}
+/* alternate: principle 2 puts its material on the left */
+@media (min-width:768px){
+.tp #principles .principle:nth-of-type(2){grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr)!important}
+.tp #principles .principle:nth-of-type(2) figure.media{order:-1}
+}
