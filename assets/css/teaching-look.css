@@ -349,4 +349,6 @@ html[data-theme="dark"] #main,html[data-theme="dark"] .tp{color-scheme:light}
 .tp .wcloud .w.sm{font-weight:600;opacity:.85}
 
 /* word cloud: each line stretched to the full width */
-.tp .wcloud .wrow{flex:0 0 100%;min-width:0;max-width:100%;display:flex;justify-content:space-between;align-items:center;gap:0 .45em;white-space:nowrap;line-height:1.08}
+.tp .wcloud .wrow{flex:0 0 100%;min-width:0;max-width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:0 .6em;white-space:nowrap;line-height:1.12}
+.tp .wcloud .w{white-space:nowrap;flex:none}
+@media (max-width:600px){.tp .wcloud{padding:16px 12px 8px}}
