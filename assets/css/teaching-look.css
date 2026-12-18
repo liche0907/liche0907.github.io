@@ -143,3 +143,8 @@ body{background:#fff}
 .tp #principles .principle:nth-of-type(2){grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr)!important}
 .tp #principles .principle:nth-of-type(2) figure.media{order:-1}
 }
+/* principle 3: the film clip link as a clear button */
+.tp .aside.scene{display:block;margin:0 0 12px!important;font-size:.85em;line-height:2.4}
+.tp .aside.scene a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;margin-right:8px;line-height:1.2;vertical-align:middle;border-radius:999px;background:#102033;color:#fff!important;text-decoration:none;font-weight:600;font-size:1.05em;transition:background-color .15s ease}
+.tp .aside.scene a:before{content:"";width:22px;height:22px;border-radius:50%;background:#5ab9c1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M9 7l6 4-6 4z' fill='%23102033'/%3E%3C/svg%3E") center/22px no-repeat}
+.tp .aside.scene a:hover{background:#1f7f88}
