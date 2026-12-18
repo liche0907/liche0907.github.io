@@ -179,11 +179,9 @@ body{background:#fff}
 
 /* =====================================================================
    v7: Showpiece look (calm), from the Teaching portfolio mockups artifact.
-   Light paper & teal by day, ink navy & teal by night (follows the site's
-   theme toggle, html[data-theme="dark"]). Content and its order unchanged.
+   Day look always (Joe, 2026-12-18): the page ignores the site's dark theme. Content and its order unchanged.
    ===================================================================== */
 :root{--sp-bg:#f4f8f8;--sp-ink:#121b22;--sp-mut:#4c5d68;--sp-acc:#1f7f88;--sp-acc2:#5ab9c1;--sp-card:#ffffff;--sp-card2:#e9f2f3;--sp-line:#d6e3e6;--sp-band:#e3f2f3;--sp-hero:#f4f8f8;--sp-heroInk:#102033;--sp-heroMut:#4c5d68}
-html[data-theme="dark"]{--sp-bg:#0b1620;--sp-ink:#e6eef1;--sp-mut:#a9bcc5;--sp-acc:#5ab9c1;--sp-acc2:#5ab9c1;--sp-card:#12222e;--sp-card2:#152a38;--sp-line:#21394a;--sp-band:#102033;--sp-hero:#102033;--sp-heroInk:#ffffff;--sp-heroMut:#c9d7dd}
 body,#main{background:var(--sp-bg)!important}
 .tp,.hero{font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif}
 .tp,html[data-theme="dark"] .tp{--tp-surface:var(--sp-card);--tp-soft:var(--sp-card2);--tp-line:var(--sp-line);--tp-muted:var(--sp-mut);--tp-accent:var(--sp-acc);--mut:var(--sp-mut);color:var(--sp-ink)}
@@ -236,10 +234,6 @@ body,#main{background:var(--sp-bg)!important}
 .tp #record li{color:var(--sp-ink);line-height:1.55;margin:.2em 0}
 .tp #record li::marker{color:var(--sp-acc2)}
 
-/* night: whiteboard keeps its white surface, darker frame */
-html[data-theme="dark"] .board{border-color:#2b4252;box-shadow:inset 0 0 0 1px #eef1f2,0 18px 40px -18px rgba(0,0,0,.7)}
-html[data-theme="dark"] .tray{background:#2b4252}
-html[data-theme="dark"] .tp .clipthumb{background:#0b1620}
 
 /* calm motion lives in assets/js/teaching-motion.js (GSAP fades, one Rough Notation underline) */
 @media (max-width:767px){.hero{padding:36px 0 34px!important}.tp .principle{gap:1.4em!important;padding:1.6em 0!important}.tp .principle.solo{padding:1.6em 1.4em!important}.tp .clip{padding:12px}.tp .record{padding:20px}}
@@ -250,7 +244,6 @@ html[data-theme="dark"] .tp .clipthumb{background:#0b1620}
 /* v7.1: the mockup's Ink navy & teal bands. Ink navy hero on top, then sections alternate
    white / soft grey / pale teal down the page; pictures sit on a tinted backdrop, never white. */
 :root{--sp-bg:#ffffff;--sp-surf:#f2f6f7;--sp-band:#e3f2f3;--sp-card2:#e3f2f3;--sp-pic:#dcecee;--sp-hero:#102033;--sp-heroInk:#ffffff;--sp-heroMut:#c9d7dd}
-html[data-theme="dark"]{--sp-bg:#0b1418;--sp-surf:#12202a;--sp-band:#102033;--sp-card2:#152a38;--sp-pic:#1a3344;--sp-hero:#102033}
 .hero .mark{color:var(--sp-acc2)!important}
 .hero .rn{color:#fff}
 /* band 2: principles on white (page background) */
@@ -266,7 +259,57 @@ html[data-theme="dark"]{--sp-bg:#0b1418;--sp-surf:#12202a;--sp-band:#102033;--sp
 .tp .demo{background:transparent!important;border:0!important;padding:0!important}
 .tp .demo .frame,.tp .slideimg,.tp .shots img{background:var(--sp-pic)!important;border-color:transparent!important}
 .tp .scard{background:rgba(255,255,255,.55)!important}
-html[data-theme="dark"] .tp .scard{background:rgba(255,255,255,.05)!important}
 .tp .clip{background:var(--sp-pic)!important;border:0!important}
 .tp #students .cloud{background:var(--sp-pic)!important}
-html[data-theme="dark"] .tp #students .cloud{background:#0b1620!important}
+
+/* day look always: keep the light word cloud and light text colours under the site's dark theme */
+html[data-theme="dark"] .tp .cloud .light{display:block!important}
+html[data-theme="dark"] .tp .cloud .dark{display:none!important}
+html[data-theme="dark"] #main,html[data-theme="dark"] .tp{color-scheme:light}
+
+/* v7.2: the mockup's wide layout. The site's single column (max 1060px) opens up to the
+   mockup's 1180px content width with 5vw side margins; body text at the mockup's 17px. */
+#main:has(.tp){max-width:calc(1180px + 10vw)!important;padding-left:max(5vw,16px)!important;padding-right:max(5vw,16px)!important}
+#main:has(.tp) .page,#main:has(.tp) .page__inner-wrap,#main:has(.tp) .page__content{max-width:none!important;width:100%!important}
+.tp,.hero{font-size:17px;line-height:1.55}
+.hero p{max-width:78ch}
+.tp .principle{gap:clamp(28px,5vw,72px)!important}
+.tp .principle .text{max-width:none}
+.tp .clip{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.hero .rn{white-space:nowrap}
+
+/* v7.3: colours and type matched to the mockup's Ink navy & teal preset (values read from the mockup) */
+:root{--sp-ink:#0d1b24;--sp-mut:#4c5d68;--sp-acc:#1f7f88;--sp-acc2:#5ab9c1;--sp-navy:#102033;--sp-surf:#f2f6f7;--sp-band:#e3f2f3;--sp-card2:#f2f6f7;--sp-pic:#f2f6f7;--sp-line:#d9e3e7;--sp-card:#ffffff}
+.hero{padding:64px 0 60px!important}
+#main .hero h1{font-size:clamp(36px,4.8vw,60px);color:#fff}
+.hero .mark{font:600 15px/1 Archivo,sans-serif!important;color:#5ab9c1!important}
+.hero p{color:#c6c9ce!important;font-size:clamp(17px,1.5vw,19px)}
+.hero .rn{color:#fff}
+#main .tp h2{color:var(--sp-ink);font-size:clamp(26px,3.2vw,38px)}
+#main .tp h2:before{display:none}
+.tp .num{color:var(--sp-navy)!important;opacity:.9;font-size:clamp(44px,5vw,64px)!important}
+#main .tp .principle h3{color:var(--sp-ink)!important;font-size:clamp(22px,2.4vw,28px)!important}
+.tp .principle .text p{color:var(--sp-ink);font-size:17px}
+.tp .principle .text p.aside,.tp .aside,.tp .cap,.tp .note,.tp .hint,.tp .wbnote{color:var(--sp-mut)!important}
+.tp a{color:var(--sp-acc)}
+/* cards: the mockup's soft grey, 32px corners, faint shadow */
+.tp .principle figure.media,.tp .principle.solo{background:var(--sp-surf)!important;border-radius:32px!important;padding:24px!important;box-shadow:0 3px 5px -2px rgba(37,38,39,.04),0 7px 14px -5px rgba(37,38,39,.06)!important}
+.tp .principle.solo{padding:32px 36px!important}
+.tp .demo .frame,.tp .slideimg,.tp .shots img{background:var(--sp-surf)!important}
+.tp .scard{background:#fff!important;border-left-color:var(--sp-acc2)!important}
+/* teaching samples band: grey; video panels pale teal so pictures never sit on white */
+.tp #clip{background:var(--sp-surf);box-shadow:0 0 0 100vmax var(--sp-surf)}
+.tp .clip{background:var(--sp-band)!important;border-radius:32px!important;padding:22px!important}
+/* student comments band: pale teal, the mockup's quote-band colour */
+.tp #students{background:var(--sp-band)!important;box-shadow:0 0 0 100vmax var(--sp-band)!important}
+.tp #students .cloud{background:#fff!important;border-radius:32px!important}
+/* courses: ink navy band, like the mockup's teaching record */
+.tp #record{background:var(--sp-navy);box-shadow:0 0 0 100vmax var(--sp-navy);clip-path:inset(0 -100vmax);padding:56px 0 64px!important;margin-bottom:0}
+#main .tp #record h2{color:#fff}
+.tp .record{background:transparent!important;border:0!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:48px}
+#main .tp #record h3{color:#5ab9c1!important;font-size:1.05em;grid-column:1/-1}
+.tp #record ul{grid-column:1/-1}
+.tp #record li{color:#dbe6ea}
+.tp #record li::marker{color:#5ab9c1}
+.tp #record a{color:#5ab9c1}
+.page__footer{margin-top:0!important;border-top:1px solid #1d3047}
