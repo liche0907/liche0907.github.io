@@ -31,40 +31,4 @@
   var img=fig.querySelector('img.light');if(img)img.hidden=true;
   var dark=fig.querySelector('img.dark');if(dark)dark.hidden=true;
   fig.insertBefore(box,fig.firstChild);
-  // Arrange: pack words into lines of equal width (largest words first, smaller ones filling the space),
-  // put the lines with the biggest words in the middle, centre the biggest word of each line,
-  // then stretch each line by a small amount so it reaches both edges.
-  var words=[].slice.call(box.children);
-  words.forEach(function(w,i){w._sz=+W.filter(function(x){return x[0]===w.textContent})[0][1]});
-  function fit(){
-    words.forEach(function(w){w.style.fontSize='';box.appendChild(w)});
-    [].slice.call(box.querySelectorAll('.wrow')).forEach(function(r){r.remove()});
-    var cs=getComputedStyle(box),A=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2,
-        g=parseFloat(cs.fontSize)*.6;
-    words.forEach(function(w){w._w=w.getBoundingClientRect().width});
-    var total=words.reduce(function(a,w){return a+w._w+g},0),R=Math.max(1,Math.ceil(total/(A*.94)));
-    var byBig=words.slice().sort(function(a,b){return b._w-a._w}),rows=[];
-    for(var i=0;i<R;i++)rows.push({ws:[],len:-g});
-    // spread the R widest words one per line, then place each next word on the line with the most room
-    byBig.forEach(function(w){
-      var best=null;rows.forEach(function(r){if(!best||r.len<best.len)best=r});
-      if(best.len+g+w._w>A&&best.ws.length){best={ws:[],len:-g};rows.push(best)}
-      best.ws.push(w);best.len+=g+w._w});
-    // lines with the biggest words in the middle
-    rows.forEach(function(r){r.m=Math.max.apply(null,r.ws.map(function(w){return w._sz+w._w/1e4}))});
-    var srt=rows.slice().sort(function(a,b){return b.m-a.m}),ord=[];
-    srt.forEach(function(r,i){if(i%2)ord.push(r);else ord.unshift(r)});
-    ord.forEach(function(r,ri){
-      var ws=r.ws.slice().sort(function(a,b){return b._w-a._w}),line=[];
-      ws.forEach(function(w,i){if(i%2===(ri%2))line.push(w);else line.unshift(w)});
-      var el=document.createElement('div');el.className='wrow';box.appendChild(el);
-      line.forEach(function(w){el.appendChild(w)});
-      var k=Math.min(1.12,A/(r.len+0.0001));
-      if(Math.abs(k-1)>.005)line.forEach(function(w){w.style.fontSize='calc(var(--fs) * '+k.toFixed(3)+')'});
-      if(line.length<2)el.style.justifyContent='center';
-    });
-  }
-  var t,lastW=0;function go(){clearTimeout(t);t=setTimeout(function(){if(box.clientWidth!==lastW){lastW=box.clientWidth;fit()}},150)}
-  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){lastW=box.clientWidth;fit()});
-  window.addEventListener('resize',go);
 })();
