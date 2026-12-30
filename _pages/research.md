@@ -6,7 +6,7 @@ author_profile: false
 
 My research is in international macroeconomics, finance and time-series econometrics, with a focus on exchange rates and asset prices. I use structural-break methods, out-of-sample forecast evaluation, and machine learning on text and market data. My current work examines how central-bank policy regimes, communication, news and other unstructured data shape currency and asset-price responses.
 
-Dissertation: *Essays in International Macroeconomics and Asset Pricing*. Advisor: Marcelle Chauvet. Committee: Dongwon Lee, Colleen O'Brien.
+Dissertation: *Essays in International Macroeconomics and Asset Pricing*. Advisor: Marcelle Chauvet. Committee: Dongwon Lee, Colleen O'Briant.
 
 ## Working Papers
 
